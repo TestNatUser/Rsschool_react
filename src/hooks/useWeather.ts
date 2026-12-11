@@ -15,12 +15,7 @@ export function useWeather(query: WeatherQuery | null): UseWeatherReturn {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!query || !query.city.trim()) {
-      setData(null);
-      setError(null);
-      setStatus('idle');
-      return;
-    }
+    if (!query || !query.city.trim()) return;
 
     const controller = new AbortController();
 
@@ -51,5 +46,7 @@ export function useWeather(query: WeatherQuery | null): UseWeatherReturn {
     };
   }, [query]);
 
-  return { data, status, error };
+  const hasQuery = Boolean(query?.city.trim());
+
+  return hasQuery ? { data, status, error } : { data: null, status: 'idle', error: null };
 }

@@ -10,7 +10,7 @@ export async function getLocation(city: string, signal?: AbortSignal) {
     { signal },
     'Failed to find city. Please try again.',
   );
-  const location = geoData?.results[0];
+  const location = geoData.results?.[0];
   if (!location) {
     throw new Error('City not found');
   }

@@ -35,22 +35,24 @@ function SearchBar({ onSearch }: { onSearch: (city: string, units: Units) => voi
 function UnitsSelector({ unit, handleUnitsChange }: UnitsSelectorProps) {
   return (
     <div className="units-selector">
-      <label htmlFor="metric" />
+      <label aria-label="Metric" htmlFor="metric" />
       <input
         id="metric"
         type="radio"
         className={`units ${unit === 'metric' ? 'active' : ''}`}
         onClick={() => handleUnitsChange('metric')}
         checked={unit === 'metric'}
+        readOnly={true}
       />
       Metric
-      <label htmlFor="imperial" />
+      <label aria-label="Imperial" htmlFor="imperial" />
       <input
         id="imperial"
         type="radio"
         className={`units ${unit === 'imperial' ? 'active' : ''}`}
         onClick={() => handleUnitsChange('imperial')}
         checked={unit === 'imperial'}
+        readOnly={true}
       />
       Imperial
     </div>
