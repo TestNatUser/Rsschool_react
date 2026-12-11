@@ -1,21 +1,49 @@
 import Content from './components/Content';
 import Header from './components/Header';
 import SearchBar from './components/SearchBar';
-import { useState } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 import { useWeather } from './hooks/useWeather';
-import type { WeatherQuery, Units } from './types';
+import type { WeatherQuery, Units, SavedLocation } from './types';
 import ErrorBoundary from './components/ErrorBoundary';
 import ErrorTrigger from './components/ErrorTrigger';
+import savedLocationsReducer from './state/savedLocationsReducer';
+import useLocalStorage from './hooks/useLocalStorage';
 
 export function App() {
   const [query, setQuery] = useState<WeatherQuery | null>(null);
-
   const { data, status, error } = useWeather(query);
+  const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(
+    'saved-locations',
+    [],
+  );
 
+  const [savedLocations, dispatch] = useReducer(savedLocationsReducer, storedLocations);
+
+  useEffect(() => {
+    setStoredLocations(savedLocations);
+  }, [savedLocations, setStoredLocations]);
   const handleSearch = (city: string, units: Units) => {
     setQuery({ city, units });
   };
-
+  const handleSave = () => {
+    if (!data || !query) return;
+    dispatch({
+      type: 'ADD',
+      payload: {
+        id: crypto.randomUUID(),
+        name: data.name,
+        latitude: data.latitude,
+        longitude: data.longitude,
+        units: query.units,
+        status: 'success',
+        weather: {
+          tempC: data?.tempC ?? 0,
+          code: data?.code ?? 0,
+          fetchedAt: Date.now(),
+        },
+      },
+    });
+  };
   return (
     <ErrorBoundary>
       <main>
@@ -27,6 +55,7 @@ export function App() {
           error={error}
           city={query?.city ?? ''}
           units={query?.units ?? 'metric'}
+          onSave={handleSave}
         />
         <ErrorTrigger />
       </main>

@@ -95,3 +95,29 @@
   - **Initial read: lazy `useState` initializer** — so `localStorage` is read only once during initialization, avoiding an unnecessary extra render.
 - **Concepts explained:** Why synchronous `setState` in `useEffect` causes an extra render (and triggers Oxlint's rule) compared to a lazy `useState` initializer.
 - **TODO:** Implement `src/hooks/useLocalStorage.ts` and then decide `useState` vs `useReducer` for the saved-locations collection (Feature 4).
+
+## 2026-12-11 — Saved-locations state tool (`useReducer`)
+
+- **Did:** Chose `useReducer` for managing the `SavedLocation[]` collection and per-item fetch lifecycle (`idle → loading → success / error`).
+- **Options considered:** `useState<SavedLocation[]>` vs. `useReducer` with explicit actions. Criteria: centralizing add/remove/refetch updates, keeping per-item lifecycle transitions consistent, and unit-testing pure update logic in isolation. Reading: `docs/hooks.md` → _Basic Hooks_ (`useState`) and _Advanced Hooks_ (`useReducer`).
+- **Decision & justification:** Chose `useReducer` — for the benefit of storing state with a `dispatch` function and easier unit testing.
+- **Concepts explained:** `useState` vs. `useReducer` (actions + pure reducer function testable without rendering a component).
+- **Skills used:** /explain
+- **TODO:** Write the pure `savedLocationsReducer`, connect it to `useLocalStorage` + per-item refetch via `useEffect`, and build the `SavedLocations` UI component.
+
+## 2026-12-11 — Temperature stored in the searched units
+
+- **Did:** The service stores the API temperature as returned for the searched units. `Content` displays `tempC` with the matching unit label. The converter was removed from the service and the display, so `src/utils/convertTemperature` no longer exists. (This supersedes the `convertTemperature` mention in the 2026-12-11 "Helper functions in src/utils" entry.)
+- **Options considered:** (A) Store Celsius and convert at display time through a helper. (B) Store the value in the searched units and display it as-is. Criteria: repetition across components, the per-location `units` field in the stored shape, the `tempC` name from the task, and testability. Reading: `docs/TASK.md` → Feature 4.
+- **Decision & justification:** (B) — "converter is redundant, it was introduced by the misleading interface from the task where `tempC` is used instead of `temp`."
+- **Concepts explained:** A converter is only needed when the stored unit differs from the displayed unit.
+- **Note:** The task fixes the field name `tempC` in the stored `weather` shape (`docs/TASK.md`, Feature 4), so it can't be renamed. The value is in the searched units, which the field name doesn't show.
+- **TODO:** Decide whether to add a comment on the `tempC` field stating that the value is in the searched units. Still open.
+
+## 2026-12-11 — Duplicate saved locations (deferred)
+
+- **Did:** Discussed whether saving the same place twice should be allowed. No code written for the rule.
+- **Options considered:** Identity by city name, by coordinates, or by coordinates plus units. Behaviour on re-save: do nothing, or update the existing item's weather. The task does not define duplicates (`docs/TASK.md`, Feature 4).
+- **Decision & justification:** Deferred by student — will decide later.
+- **Concepts explained:** None this step.
+- **TODO:** Before Feature 4 is complete, choose the identity rule and the re-save behaviour, and make the `id` and reducer `ADD` case follow from them. The current `id: crypto.randomUUID()` means the reducer's duplicate check never matches, so the same place can be saved repeatedly.

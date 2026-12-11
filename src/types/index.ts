@@ -23,6 +23,10 @@ export interface WeatherQuery {
 
 // Data returned by the weather API
 export interface WeatherResult {
+  name: string;
+  country: string;
+  latitude: number;
+  longitude: number;
   tempC: number;
   code: number;
   fetchedAt: number;
@@ -34,6 +38,7 @@ export interface ContentProps {
   error: string | null;
   city: string;
   units: Units;
+  onSave: () => void;
 }
 
 export interface GeoData {
@@ -62,3 +67,19 @@ export interface ErrorBoundaryState {
   hasError: boolean;
   error: Error | null;
 }
+
+export type SavedLocationsAction =
+  | { type: 'ADD'; payload: SavedLocation }
+  | { type: 'REMOVE'; payload: { id: string } }
+  | { type: 'REFETCH_START'; payload: { id: string } }
+  | {
+      type: 'REFETCH_SUCCESS';
+      payload: {
+        id: string;
+        weather: NonNullable<SavedLocation['weather']>;
+      };
+    }
+  | {
+      type: 'REFETCH_ERROR';
+      payload: { id: string; message: string };
+    };
