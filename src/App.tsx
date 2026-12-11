@@ -4,6 +4,8 @@ import SearchBar from './components/SearchBar';
 import { useState } from 'react';
 import { useWeather } from './hooks/useWeather';
 import type { WeatherQuery, Units } from './types';
+import ErrorBoundary from './components/ErrorBoundary';
+import ErrorTrigger from './components/ErrorTrigger';
 
 export function App() {
   const [query, setQuery] = useState<WeatherQuery | null>(null);
@@ -15,17 +17,20 @@ export function App() {
   };
 
   return (
-    <main>
-      <Header />
-      <SearchBar onSearch={handleSearch} />
-      <Content
-        status={status}
-        data={data}
-        error={error}
-        city={query?.city ?? ''}
-        units={query?.units ?? 'metric'}
-      />
-    </main>
+    <ErrorBoundary>
+      <main>
+        <Header />
+        <SearchBar onSearch={handleSearch} />
+        <Content
+          status={status}
+          data={data}
+          error={error}
+          city={query?.city ?? ''}
+          units={query?.units ?? 'metric'}
+        />
+        <ErrorTrigger />
+      </main>
+    </ErrorBoundary>
   );
 }
 

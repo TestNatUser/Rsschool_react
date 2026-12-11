@@ -65,3 +65,23 @@
 - **Decision & justification:** Deferred by student — the choice depends on how `localStorage` persistence is set up, so it will be made once that is decided.
 - **Concepts explained:** None this step.
 - **TODO:** Revisit once `useLocalStorage` (Feature 5) has its shape. Then choose `useState` or `useReducer` and log a justification.
+
+## 2026-12-11 — Error Boundary placement and recovery
+
+- **Did:** Chose where the Error Boundary sits and how the user recovers from its fallback UI. No code written yet.
+- **Options considered:** Placement: wrap the whole app vs. only the content subtree. Recovery: a reset button that clears the error state vs. a page reload. Criteria: which state might be the source of the error, and how much of the tree has to be wrapped separately. Reading: `docs/README.md` → Error Boundary link (react.dev).
+- **Decision & justification:**
+  - **Placement: whole app** — "no need to cover all the components separately."
+  - **Recovery: reload** — "I need to reset all states, as maybe in them will be the error."
+- **Note (2026-12-11):** The earlier plan answer for placement was "content subtree." The student changed it to "whole app" on this date; the plan file is unchanged.
+- **Concepts explained:** What a reload discards versus what a reset keeps; why a reset can throw the same error again.
+- **Skills used:** /explain
+- **TODO:** Create `src/components/ErrorBoundary.tsx`, add a render-time test-error trigger, wrap the app in `App.tsx`, and verify in the browser.
+
+## 2026-12-11 — Error test-trigger component placement
+
+- **Did:** Decided to create a separate component for the Error Boundary test-trigger button rendered inside `<ErrorBoundary>` in `App.tsx`.
+- **Options considered:** Inside `Content.tsx`, separate `ErrorTrigger` component in `App.tsx`, or inside `Header.tsx`. Criteria: separation of responsibilities, visibility for reviewers, and styling. Reading: `docs/TASK.md` → Feature 7.
+- **Decision & justification:** Separate component — to keep styling separate and clean.
+- **Concepts explained:** Why the test-error button sets a state flag in `onClick` and throws during render so the Error Boundary catches it.
+- **TODO:** Implement the test-trigger component, render it inside `<ErrorBoundary>` in `App.tsx`, and test it in the browser.
