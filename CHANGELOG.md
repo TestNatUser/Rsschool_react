@@ -85,3 +85,13 @@
 - **Decision & justification:** Separate component — to keep styling separate and clean.
 - **Concepts explained:** Why the test-error button sets a state flag in `onClick` and throws during render so the Error Boundary catches it.
 - **TODO:** Implement the test-trigger component, render it inside `<ErrorBoundary>` in `App.tsx`, and test it in the browser.
+
+## 2026-12-11 — Custom `useLocalStorage` hook design
+
+- **Did:** Decided error handling and initial-read strategy for the reusable `useLocalStorage<T>` custom hook.
+- **Options considered:** Error handling: `try / catch` fallback to `initialValue` vs. letting errors throw. Initial read: lazy `useState(() => ...)` initializer vs. `useEffect` after mount. Reading: `docs/hooks.md` → _Custom Hooks_ and _Basic Hooks_ (`useState`).
+- **Decision & justification:**
+  - **Error handling: `try / catch` fallback** — so the app doesn't crash because of invalid or unavailable storage.
+  - **Initial read: lazy `useState` initializer** — so `localStorage` is read only once during initialization, avoiding an unnecessary extra render.
+- **Concepts explained:** Why synchronous `setState` in `useEffect` causes an extra render (and triggers Oxlint's rule) compared to a lazy `useState` initializer.
+- **TODO:** Implement `src/hooks/useLocalStorage.ts` and then decide `useState` vs `useReducer` for the saved-locations collection (Feature 4).
