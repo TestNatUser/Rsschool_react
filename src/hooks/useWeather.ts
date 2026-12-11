@@ -16,7 +16,7 @@ export function useWeather(query: WeatherQuery | null): UseWeatherReturn {
 
   useEffect(() => {
     if (!query || !query.city.trim()) return;
-
+    const { city, units } = query;
     const controller = new AbortController();
 
     async function fetchWeather() {
@@ -24,7 +24,7 @@ export function useWeather(query: WeatherQuery | null): UseWeatherReturn {
       setError(null);
 
       try {
-        const result = await getWeather(query.city.trim(), query.units, controller.signal);
+        const result = await getWeather(city.trim(), units, controller.signal);
 
         setData(result);
         setStatus('success');

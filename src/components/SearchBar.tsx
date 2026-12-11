@@ -12,7 +12,6 @@ function SearchBar({ onSearch }: { onSearch: (city: string, units: Units) => voi
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSearch(city.trim(), unit);
-    console.log(city, unit);
   };
   return (
     <form onSubmit={handleSearch}>
@@ -35,26 +34,28 @@ function SearchBar({ onSearch }: { onSearch: (city: string, units: Units) => voi
 function UnitsSelector({ unit, handleUnitsChange }: UnitsSelectorProps) {
   return (
     <div className="units-selector">
-      <label aria-label="Metric" htmlFor="metric" />
+      <label aria-label="Metric" htmlFor="metric">
+        Metric
+      </label>
       <input
         id="metric"
         type="radio"
+        name="units"
         className={`units ${unit === 'metric' ? 'active' : ''}`}
-        onClick={() => handleUnitsChange('metric')}
+        onChange={() => handleUnitsChange('metric')}
         checked={unit === 'metric'}
-        readOnly={true}
       />
-      Metric
-      <label aria-label="Imperial" htmlFor="imperial" />
+      <label aria-label="Imperial" htmlFor="imperial">
+        Imperial
+      </label>
       <input
         id="imperial"
         type="radio"
+        name="units"
         className={`units ${unit === 'imperial' ? 'active' : ''}`}
-        onClick={() => handleUnitsChange('imperial')}
+        onChange={() => handleUnitsChange('imperial')}
         checked={unit === 'imperial'}
-        readOnly={true}
       />
-      Imperial
     </div>
   );
 }
