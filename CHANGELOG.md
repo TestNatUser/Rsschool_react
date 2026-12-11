@@ -16,8 +16,7 @@
 - **Decision & justification:** Chose Option B (lifted into `App`) — because the body needs to know what is being typed as it changes its content.
 - **Concepts explained:** Lifting state up vs. keeping form state local to a component.
 - **TODO:** Implement `Header`, `SearchBar` (with `UnitSelector`), and `Body` placeholder in `src/components/`, plus shared `Units` type in `src/types/`.
-- **Confirmed by student:** Option B (state lifted into `App`), confirmed on 2026-12-10. The reason is the student's earlier one: the body needs to know what is being typed, because it changes its content.
-- **Note (2026-12-10):** `src/components/SearchBar.tsx` currently holds `city` and `unit` in its own `useState`, which is Option A and differs from the confirmed Option B above. The decision needs to be reconciled: either keep Option B and move the state into `App`, or record a new decision with its own justification.
+- **Updated (2026-12-11):** Switched to **Option A** (state kept inside `SearchBar`, emitting `onSearch(city, units)` to `App` on submit) — matches the implemented `SearchBar.tsx` and `App.tsx` where `App` only needs the submitted `query`, not every keystroke.
 
 ## 2026-12-10 — Type file organization
 
@@ -26,3 +25,43 @@
 - **Decision & justification:** Option 1 (single file) — "keep it small, keep it simple" (KISS) at this stage.
 - **Concepts explained:** Trade-off between fewer files with simple imports and more files with tighter separation.
 - **TODO:** Revisit the file split if the type list grows (for example, when the API response types are added).
+
+## 2026-12-11 — Helper functions in src/utils
+
+- **Did:** Moved shared helpers into `src/utils/`: `responseHandler` (generic fetch-and-check wrapper), `urlSetup` (adds query params to a `URL`), and `convertTemperature`.
+- **Options considered:** Keep the logic inline in `services/weather.ts` vs. extract helpers into `src/utils/`. Criteria: readability of the service, reuse across fetch calls, and how often the same logic repeats.
+- **Decision & justification:** Extract helpers into `src/utils/` — to make the code less messy.
+- **Concepts explained:** Generic functions (`responseHandler<T>`) so the caller states the response type; helpers that modify a passed-in `URL` vs. return a new one.
+- **TODO:** `urlSetup` still returns a new string and the callers ignore it. Make it change the `URL` it receives and check the request in the browser.
+
+## 2026-12-11 — Custom hook `useWeather` with AbortController
+
+- **Did:** Decided to put the weather fetch logic in a `useWeather` hook in `src/hooks/`, cancelling in-flight requests with `AbortController` in the `useEffect` cleanup.
+- **Options considered:** Custom hook vs. an inline `useEffect` in a component; `AbortController` vs. a boolean `ignore` flag. Criteria: component clarity, testability, and whether an in-flight request is actually stopped. Reading: `docs/hooks.md` → _Custom Hooks_ and _Basic Hooks_ (`useEffect`).
+- **Decision & justification:** Custom hook in its own file — it would overload the component file, and hooks belong in `hooks/`. `AbortController` — it actually stops the request, while an `ignore` flag only discards the result.
+- **Concepts explained:** Custom-hook boundary; cancelling `fetch` with `AbortController` vs. ignoring stale responses.
+- **TODO:** Test the abort path (new search while a request is in flight).
+
+## 2026-12-11 — Units selector as radio buttons
+
+- **Did:** Chose radio buttons for the metric / imperial selector.
+- **Options considered:** Native radio buttons (styled as buttons) vs. `<button>` elements with `aria-pressed`. Criteria: semantics for a mutually exclusive choice, keyboard behavior, styling effort, and how tests query the selected unit. Reading: WAI-ARIA APG Radio Group and Button patterns.
+- **Decision & justification:** Radio buttons — "I need to press only one level, and radio buttons are created for such tasks."
+- **Concepts explained:** A radio group is one tab stop with arrow-key navigation; toggle buttons each take their own tab stop.
+- **TODO:** Give both radios the same `name`, wrap each in a `<label>`, and use `onChange` instead of `onClick`.
+
+## 2026-12-11 — Extract `responseHandler`
+
+- **Did:** Moved the `response.ok` check and JSON parsing into a shared `responseHandler` in `src/utils/`.
+- **Options considered:** Extract `responseHandler` vs. keep the check inline in `weather.ts`. Criteria: reuse across fetch calls, readability, and typing of `response.json()`.
+- **Decision & justification:** Extract — "2 fetch calls" (the same check repeats across both calls).
+- **Concepts explained:** Generic `responseHandler<T>` so each call declares its response type instead of getting `any`.
+- **TODO:** The saved-location refetch will be a third call. Confirm the helper still fits once it exists.
+
+## 2026-12-11 — useState vs useReducer for saved locations
+
+- **Did:** Reviewed the state-tool decision for the saved-locations collection. No code written.
+- **Options considered:** `useState<SavedLocation[]>` vs. `useReducer` with explicit actions. Criteria: consistency of add / remove / refetch, expressing each item's `idle → loading → success / error` lifecycle, and unit-testing the update logic. Reading: `docs/hooks.md` → _Basic Hooks_ and _Advanced Hooks_.
+- **Decision & justification:** Deferred by student — the choice depends on how `localStorage` persistence is set up, so it will be made once that is decided.
+- **Concepts explained:** None this step.
+- **TODO:** Revisit once `useLocalStorage` (Feature 5) has its shape. Then choose `useState` or `useReducer` and log a justification.
