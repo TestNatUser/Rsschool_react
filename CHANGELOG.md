@@ -159,3 +159,11 @@
 - **Decision & justification:** Declined by student — said "it is exactly option a" but gave no reason of their own. Justification still owed.
 - **Concepts explained:** None this step.
 - **TODO:** Choose A or B with a one-line reason in the student's own words. If A, the text should read `Loading weather...` (no extra space before the dots).
+
+## 2026-12-12 — Testing strategy (MSW + pure logic)
+
+- **Did:** Decided the network-mocking strategy for Feature 8 unit tests.
+- **Options considered:** Vitest mocks (`vi.spyOn(globalThis, 'fetch')` / `vi.mock`) vs. MSW (Mock Service Worker). Criteria: setup effort, whether tests exercise `services/` + `responseHandler` or bypass them, and simulating loading/error/abort states. Reading: `docs/README.md` → Vitest / RTL links, `docs/TASK.md` → Feature 8.
+- **Decision & justification:** Chose MSW + testing pure logic — "MSW intercepts HTTP requests at the network layer. Instead of mocking `getWeatherByCoords`, you let the actual function execute and intercept the request it makes."
+- **Concepts explained:** Behavior vs. implementation details in tests; test file layout options.
+- **TODO:** Decide test file layout (co-located `*.test.ts(x)` vs. `src/__tests__/`), install `msw` if not present, and write unit tests covering `savedLocationsReducer`, `useLocalStorage`, components, and `ErrorBoundary` (≥80% statement coverage).
