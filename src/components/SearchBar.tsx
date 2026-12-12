@@ -1,12 +1,11 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import type { Units, UnitsSelectorProps } from '../types/index';
-import type { FormEvent } from 'react';
 
 function SearchBar({ onSearch }: { onSearch: (city: string, units: Units) => void }) {
   const [city, setCity] = useState('');
   const [unit, setUnit] = useState<Units>('metric');
 
-  const handleUnitsChange = (value: Units) => {
+  const handleUnitChange = (value: Units) => {
     setUnit(value);
   };
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
@@ -26,12 +25,12 @@ function SearchBar({ onSearch }: { onSearch: (city: string, units: Units) => voi
       <button id="search" type="submit">
         Search
       </button>
-      <UnitsSelector unit={unit} handleUnitsChange={handleUnitsChange} />
+      <UnitsSelector unit={unit} onUnitChange={handleUnitChange} />
     </form>
   );
 }
 
-function UnitsSelector({ unit, handleUnitsChange }: UnitsSelectorProps) {
+function UnitsSelector({ unit, onUnitChange }: UnitsSelectorProps) {
   return (
     <div className="units-selector">
       <label aria-label="Metric" htmlFor="metric">
@@ -42,7 +41,7 @@ function UnitsSelector({ unit, handleUnitsChange }: UnitsSelectorProps) {
         type="radio"
         name="units"
         className={`units ${unit === 'metric' ? 'active' : ''}`}
-        onChange={() => handleUnitsChange('metric')}
+        onChange={() => onUnitChange('metric')}
         checked={unit === 'metric'}
       />
       <label aria-label="Imperial" htmlFor="imperial">
@@ -53,7 +52,7 @@ function UnitsSelector({ unit, handleUnitsChange }: UnitsSelectorProps) {
         type="radio"
         name="units"
         className={`units ${unit === 'imperial' ? 'active' : ''}`}
-        onChange={() => handleUnitsChange('imperial')}
+        onChange={() => onUnitChange('imperial')}
         checked={unit === 'imperial'}
       />
     </div>

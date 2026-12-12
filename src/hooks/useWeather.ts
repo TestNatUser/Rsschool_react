@@ -21,7 +21,7 @@ export function useWeather(query: WeatherQuery | null): UseWeatherReturn {
 
     async function fetchWeather() {
       setStatus('loading');
-      setError(null);
+      setError('Loading weather...');
 
       try {
         const result = await getWeather(city.trim(), units, controller.signal);

@@ -1,6 +1,6 @@
 import type { ContentProps } from '../types';
 
-function Content({ status, data, error, city, units, onSave }: ContentProps) {
+function Content({ status, data, error, units, onSave }: ContentProps) {
   // Initial state
   if (status === 'idle') {
     return (
@@ -15,7 +15,7 @@ function Content({ status, data, error, city, units, onSave }: ContentProps) {
   if (status === 'loading') {
     return (
       <section>
-        <p>Loading weather for {city}...</p>
+        <p>Loading weather ...</p>
       </section>
     );
   }
@@ -34,7 +34,7 @@ function Content({ status, data, error, city, units, onSave }: ContentProps) {
   if (status === 'success' && data) {
     return (
       <section>
-        <h2>Weather in {city}</h2>
+        <h2>Weather in {data.name}</h2>
         <h3>
           {data.tempC.toFixed(1)}
           {units === 'metric' ? ' °C' : ' °F'}

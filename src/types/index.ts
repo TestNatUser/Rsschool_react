@@ -1,7 +1,7 @@
 export type Units = 'metric' | 'imperial';
 export type UnitsSelectorProps = {
   unit: Units;
-  handleUnitsChange: (value: Units) => void;
+  onUnitChange: (value: Units) => void;
 };
 export type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -36,7 +36,6 @@ export interface ContentProps {
   status: Status;
   data: WeatherResult | null;
   error: string | null;
-  city: string;
   units: Units;
   onSave: () => void;
 }
@@ -70,16 +69,22 @@ export interface ErrorBoundaryState {
 
 export type SavedLocationsAction =
   | { type: 'ADD'; payload: SavedLocation }
-  | { type: 'REMOVE'; payload: { id: string } }
-  | { type: 'REFETCH_START'; payload: { id: string } }
+  | { type: 'REMOVE'; payload: { name: string; latitude: number; longitude: number; units: Units } }
+  | {
+      type: 'REFETCH_START';
+      payload: { name: string; latitude: number; longitude: number; units: Units };
+    }
   | {
       type: 'REFETCH_SUCCESS';
       payload: {
-        id: string;
-        weather: NonNullable<SavedLocation['weather']>;
+        weather: WeatherResult;
+        name: string;
+        latitude: number;
+        longitude: number;
+        units: Units;
       };
     }
   | {
       type: 'REFETCH_ERROR';
-      payload: { id: string; message: string };
+      payload: { name: string; latitude: number; longitude: number; units: Units; message: string };
     };

@@ -1,16 +1,27 @@
 import type { SavedLocation, SavedLocationsAction } from '../types';
 
+function isSameLocation(a: SavedLocation, b: SavedLocation): boolean {
+  return (
+    a.name === b.name &&
+    a.latitude === b.latitude &&
+    a.longitude === b.longitude &&
+    a.units === b.units
+  );
+}
+
 export function savedLocationsReducer(
   state: SavedLocation[],
   action: SavedLocationsAction,
 ): SavedLocation[] {
   switch (action.type) {
     case 'ADD': {
-      const exists = state.some((location) => location.id === action.payload.id);
+      const exists = state.some((location) => isSameLocation(location, action.payload));
 
       if (exists) {
         return state.map((location) =>
-          location.id === action.payload.id ? action.payload : location,
+          isSameLocation(location, action.payload)
+            ? { ...action.payload, id: location.id }
+            : location,
         );
       }
 
@@ -18,18 +29,18 @@ export function savedLocationsReducer(
     }
 
     case 'REMOVE':
-      return state.filter((location) => location.id !== action.payload.id);
+      return state.filter((location) => !isSameLocation(location, action.payload));
 
     case 'REFETCH_START':
       return state.map((location) =>
-        location.id === action.payload.id
+        isSameLocation(location, action.payload)
           ? { ...location, status: 'loading', error: undefined }
           : location,
       );
 
     case 'REFETCH_SUCCESS':
       return state.map((location) =>
-        location.id === action.payload.id
+        isSameLocation(location, action.payload)
           ? {
               ...location,
               weather: action.payload.weather,
@@ -41,7 +52,7 @@ export function savedLocationsReducer(
 
     case 'REFETCH_ERROR':
       return state.map((location) =>
-        location.id === action.payload.id
+        isSameLocation(location, action.payload)
           ? {
               ...location,
               status: 'error',

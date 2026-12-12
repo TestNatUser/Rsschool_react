@@ -11,7 +11,7 @@ import useLocalStorage from './hooks/useLocalStorage';
 
 export function App() {
   const [query, setQuery] = useState<WeatherQuery | null>(null);
-  const { data, status, error } = useWeather(query);
+  const {data, status, error } = useWeather(query);
   const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(
     'saved-locations',
     [],
@@ -53,7 +53,6 @@ export function App() {
           status={status}
           data={data}
           error={error}
-          city={query?.city ?? ''}
           units={query?.units ?? 'metric'}
           onSave={handleSave}
         />
