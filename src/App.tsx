@@ -11,7 +11,7 @@ import useLocalStorage from './hooks/useLocalStorage';
 
 export function App() {
   const [query, setQuery] = useState<WeatherQuery | null>(null);
-  const {data, status, error } = useWeather(query);
+  const { data, status, error } = useWeather(query);
   const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(
     'saved-locations',
     [],
@@ -44,6 +44,13 @@ export function App() {
       },
     });
   };
+
+  const handleRemove = (location: SavedLocation) => {
+    dispatch({
+      type: 'REMOVE',
+      payload: location,
+    });
+  };
   return (
     <ErrorBoundary>
       <main>
@@ -55,6 +62,7 @@ export function App() {
           error={error}
           units={query?.units ?? 'metric'}
           onSave={handleSave}
+          onRemove={handleRemove}
         />
         <ErrorTrigger />
       </main>

@@ -1,11 +1,21 @@
-import type { SavedLocation, SavedLocationsAction } from '../types';
+import type { LocationKey, SavedLocation, SavedLocationsAction } from '../types';
 
-function isSameLocation(a: SavedLocation, b: SavedLocation): boolean {
+function isSameLocation(a: LocationKey, b: LocationKey): boolean {
   return (
     a.name === b.name &&
     a.latitude === b.latitude &&
     a.longitude === b.longitude &&
     a.units === b.units
+  );
+}
+
+function updateLocation(
+  state: SavedLocation[],
+  target: LocationKey,
+  patch: Partial<SavedLocation>,
+): SavedLocation[] {
+  return state.map((location) =>
+    isSameLocation(location, target) ? { ...location, ...patch } : location,
   );
 }
 
@@ -32,34 +42,20 @@ export function savedLocationsReducer(
       return state.filter((location) => !isSameLocation(location, action.payload));
 
     case 'REFETCH_START':
-      return state.map((location) =>
-        isSameLocation(location, action.payload)
-          ? { ...location, status: 'loading', error: undefined }
-          : location,
-      );
+      return updateLocation(state, action.payload, { status: 'loading', error: undefined });
 
     case 'REFETCH_SUCCESS':
-      return state.map((location) =>
-        isSameLocation(location, action.payload)
-          ? {
-              ...location,
-              weather: action.payload.weather,
-              status: 'success',
-              error: undefined,
-            }
-          : location,
-      );
+      return updateLocation(state, action.payload, {
+        weather: action.payload.weather,
+        status: 'success',
+        error: undefined,
+      });
 
     case 'REFETCH_ERROR':
-      return state.map((location) =>
-        isSameLocation(location, action.payload)
-          ? {
-              ...location,
-              status: 'error',
-              error: action.payload.message,
-            }
-          : location,
-      );
+      return updateLocation(state, action.payload, {
+        status: 'error',
+        error: action.payload.error,
+      });
 
     default:
       return state;

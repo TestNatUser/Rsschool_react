@@ -69,22 +69,18 @@ export interface ErrorBoundaryState {
 
 export type SavedLocationsAction =
   | { type: 'ADD'; payload: SavedLocation }
-  | { type: 'REMOVE'; payload: { name: string; latitude: number; longitude: number; units: Units } }
+  | { type: 'REMOVE'; payload: SavedLocation }
   | {
       type: 'REFETCH_START';
-      payload: { name: string; latitude: number; longitude: number; units: Units };
+      payload: SavedLocation;
     }
   | {
       type: 'REFETCH_SUCCESS';
-      payload: {
-        weather: WeatherResult;
-        name: string;
-        latitude: number;
-        longitude: number;
-        units: Units;
-      };
+      payload: SavedLocation;
     }
   | {
       type: 'REFETCH_ERROR';
-      payload: { name: string; latitude: number; longitude: number; units: Units; message: string };
+      payload: SavedLocation;
     };
+
+export type LocationKey = Pick<SavedLocation, 'name' | 'latitude' | 'longitude' | 'units'>;
