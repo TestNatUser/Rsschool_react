@@ -9,7 +9,7 @@ import ErrorTrigger from './components/ErrorTrigger';
 import savedLocationsReducer from './state/savedLocationsReducer';
 import useLocalStorage from './hooks/useLocalStorage';
 import SavedLocations from './components/SavedLocations';
-import './app.css';
+import './assets/app.css';
 
 export function App() {
   const [query, setQuery] = useState<WeatherQuery | null>(null);
