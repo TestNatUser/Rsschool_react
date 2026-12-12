@@ -15,7 +15,7 @@ function SavedLocationItem({ location, onRemove, onRefetch, dispatch }: SavedLoc
           payload: {
             ...location,
             weather: {
-              tempC: weather.temperature_2m,
+              tempC: Number(weather.temperature_2m.toFixed(1)),
               code: weather.weather_code,
               fetchedAt: Date.now(),
             },

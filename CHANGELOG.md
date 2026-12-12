@@ -121,3 +121,41 @@
 - **Decision & justification:** Deferred by student — will decide later.
 - **Concepts explained:** None this step.
 - **TODO:** Before Feature 4 is complete, choose the identity rule and the re-save behaviour, and make the `id` and reducer `ADD` case follow from them. The current `id: crypto.randomUUID()` means the reducer's duplicate check never matches, so the same place can be saved repeatedly.
+
+## 2026-12-12 — Saved-location list: per-item component
+
+- **Did:** Added `src/components/SavedLocations.tsx` (maps `savedLocations` to items with `key={location.id}`, shows an empty state) and `src/components/SavedLocationItem.tsx` (shows name, temperature and units, its own **Remove** and **Refetch** buttons, and its own refetch `useEffect` with `AbortController` cleanup). `dispatch` is passed `App` → `SavedLocations` → `SavedLocationItem`.
+- **Options considered:** One list component that owns the refetch effect for all items vs. a child component per item that owns its own effect. Criteria: hooks cannot be called inside `.map()`, cleanup when an item is removed mid-fetch, and testing one item in isolation. Reading: `docs/hooks.md` → _Basic Hooks_ (`useEffect`), `docs/TASK.md` → Feature 6.
+- **Decision & justification:** Per-item component — "remove and refetch are individual, so they shouldn't be general buttons."
+- **Concepts explained:** An effect belongs to the component that calls it, and React runs its cleanup when that component unmounts. The reducer only stores state transitions (`REFETCH_START`, `REFETCH_SUCCESS`, `REFETCH_ERROR`); the network request must run in an effect, because a reducer must stay pure. `dispatch` is the function you call to send an action; the reducer runs inside React.
+- **Skills used:** /composition-review
+- **TODO:**
+  - Hide-or-show **Refetch** and **Remove** while an item is `loading` or `error`. Currently hidden, so a failed item cannot be retried or removed. Not yet decided.
+  - Payload shape for `REMOVE` and `REFETCH_*`: full `SavedLocation` (current) vs. only the fields each case needs (`src/types/index.ts`). Not yet decided.
+  - Effect dependencies: `dispatch` is a prop and is not in the dependency list, and the effect reads the whole `location` through its spread. Decide which values it depends on.
+
+## 2026-12-12 — `App` split (deferred)
+
+- **Did:** No code written. `App` still owns the current search and the saved-locations state (`useLocalStorage`, `useReducer`, the sync `useEffect`, `handleSave`, `handleRemove`, `handleRefetch`).
+- **Options considered:** (A) Extract a custom hook (e.g. `useSavedLocations`) that wraps `useLocalStorage`, `useReducer`, and the sync effect. (B) Extract a pure helper that builds the `SavedLocation` payload, keeping the state inside `App`. Criteria: whether the saved-locations state and persistence need their own reusable, testable boundary, and whether `App` stays readable once `SavedLocations` is rendered. Reading: `docs/hooks.md` → _Custom Hooks_.
+- **Decision & justification:** Deferred by student — "skip it for now, I'll continue with savedLocations."
+- **Concepts explained:** None this step.
+- **TODO:** Revisit after the list works. `SavedLocations` now exists, so the criteria can be checked against real code.
+
+## 2026-12-12 — Reducer refactor and `REMOVE` fix
+
+- **Did:** `savedLocationsReducer` now matches items with `isSameLocation`, which compares `name`, `latitude`, `longitude` and `units`. The `REMOVE` filter had been removing every item that matched any one field; it now removes only items that match all four. A shared `updateLocation` helper covers the `REFETCH_*` cases. A duplicate `ADD` keeps the existing `id`. The `isSameLocation` parameters are typed as `LocationKey` (`Pick<SavedLocation, 'name' | 'latitude' | 'longitude' | 'units'>`).
+- **Options considered:** Not a decision point; these were fixes from review (`composition-review` and code review findings).
+- **Decision & justification:** None recorded. Fixes only.
+- **Concepts explained:** `Pick<T, K>` builds a type from selected fields of an existing type. Negating an `&&` chain needs `!(A && B && C && D)`, not `!A && !B && !C && !D`. Extracting a helper reduces function length under the 50-line lint rule.
+- **Skills used:** /composition-review
+- **Note:** The earlier duplicate-rule entry (2026-12-11) says the `id` makes the duplicate check never match. The reducer now matches by the four fields and keeps the existing `id`, so a re-save updates the same item. The identity rule itself is still deferred.
+- **TODO:** Make `REFETCH_START` use `updateLocation` as well, for consistency. Verify with `pnpm lint` and `pnpm build`.
+
+## 2026-12-12 — Loading text in `Content`
+
+- **Did:** `Content.tsx` loading state reads `Loading weather ...`. It no longer receives a `city` prop.
+- **Options considered:** (A) Generic `Loading weather...`, no city needed. (B) Show the searched city while loading, which needs `query.city` passed into `Content`. Criteria: whether `Content` should know about the search query, and whether the name can be stale or empty during a new search. Reading: `docs/TASK.md` → Feature 3.
+- **Decision & justification:** Declined by student — said "it is exactly option a" but gave no reason of their own. Justification still owed.
+- **Concepts explained:** None this step.
+- **TODO:** Choose A or B with a one-line reason in the student's own words. If A, the text should read `Loading weather...` (no extra space before the dots).
