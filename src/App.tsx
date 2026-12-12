@@ -8,6 +8,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import ErrorTrigger from './components/ErrorTrigger';
 import savedLocationsReducer from './state/savedLocationsReducer';
 import useLocalStorage from './hooks/useLocalStorage';
+import SavedLocations from './components/SavedLocations';
 
 export function App() {
   const [query, setQuery] = useState<WeatherQuery | null>(null);
@@ -51,6 +52,13 @@ export function App() {
       payload: location,
     });
   };
+  const handleRefetch = (location: SavedLocation) => {
+    dispatch({
+      type: 'REFETCH_START',
+      payload: location,
+    });
+  };
+
   return (
     <ErrorBoundary>
       <main>
@@ -62,7 +70,12 @@ export function App() {
           error={error}
           units={query?.units ?? 'metric'}
           onSave={handleSave}
+        />
+        <SavedLocations
+          locations={savedLocations}
           onRemove={handleRemove}
+          onRefetch={handleRefetch}
+          dispatch={dispatch}
         />
         <ErrorTrigger />
       </main>

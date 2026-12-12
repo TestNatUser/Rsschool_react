@@ -1,3 +1,5 @@
+import type { SavedLocation } from '.';
+
 export type Units = 'metric' | 'imperial';
 export type UnitsSelectorProps = {
   unit: Units;
@@ -84,3 +86,17 @@ export type SavedLocationsAction =
     };
 
 export type LocationKey = Pick<SavedLocation, 'name' | 'latitude' | 'longitude' | 'units'>;
+
+export interface SavedLocationItemProps {
+  location: SavedLocation;
+  onRemove: () => void;
+  onRefetch: () => void;
+  dispatch: (action: SavedLocationsAction) => void;
+}
+
+export interface SavedLocationsProps {
+  locations: SavedLocation[];
+  onRemove: (location: SavedLocation) => void;
+  onRefetch: (location: SavedLocation) => void;
+  dispatch: (action: SavedLocationsAction) => void;
+}
