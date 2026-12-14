@@ -1,5 +1,3 @@
-import type { SavedLocation } from '.';
-
 export type Units = 'metric' | 'imperial';
 export type UnitsSelectorProps = {
   unit: Units;
