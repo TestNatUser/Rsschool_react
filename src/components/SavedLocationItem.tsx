@@ -23,7 +23,7 @@ function SavedLocationItem({ location, onRemove, onRefetch, dispatch }: SavedLoc
         });
       })
       .catch((error) => {
-        if (error instanceof Error ? error.message : 'Something went wrong.') {
+        if (error instanceof Error && error.name === 'AbortError') {
           return;
         }
         return dispatch({

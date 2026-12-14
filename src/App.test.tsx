@@ -50,6 +50,21 @@ describe('App', () => {
     );
   });
 
+  it('handles errors from the API', async () => {
+    server.use(
+      http.get('https://api.open-meteo.com/v1/forecast', () => {
+        return HttpResponse.json({ error: 'API error' }, { status: 500 });
+      }),
+    );
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(screen.getByRole('textbox'), 'Warsaw');
+    await user.click(screen.getByRole('radio', { name: /Metric/i }));
+    await user.click(screen.getByRole('button', { name: /search/i }));
+
+    expect(await screen.findByText(/failed to fetch weather data/i)).toBeInTheDocument();
+  });
+
   // Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
   // Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
   it('renders the starting heading', () => {
@@ -68,16 +83,47 @@ describe('App', () => {
     expect(screen.getByRole('textbox')).toBeInTheDocument();
   });
 
-  it('allows the user to search for a city', async () => {
+  it('allows the user to search for a city and change the units to Metric', async () => {
     const user = userEvent.setup();
 
     render(<App />);
 
     await user.type(screen.getByRole('textbox'), 'Warsaw');
+    await user.click(screen.getByRole('radio', { name: /Imperial/i }));
+    await user.click(screen.getByRole('radio', { name: /Metric/i }));
 
     await user.click(screen.getByRole('button', { name: /search/i }));
 
     expect(await screen.findByText(/warsaw/i)).toBeInTheDocument();
+    expect(await screen.findByText(/°C/i)).toBeInTheDocument();
+  });
+
+  it('City not found', async () => {
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await user.type(screen.getByRole('textbox'), 'qwerwwerwerwer');
+
+    await user.click(screen.getByRole('radio', { name: /Metric/i }));
+
+    await user.click(screen.getByRole('button', { name: /search/i }));
+
+    expect(await screen.findByText(/City not found/i)).toBeInTheDocument();
+  });
+
+  it('allows the user to search for a city and change the units to Imperial', async () => {
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await user.type(screen.getByRole('textbox'), 'Warsaw');
+    await user.click(screen.getByRole('radio', { name: /Imperial/i }));
+
+    await user.click(screen.getByRole('button', { name: /search/i }));
+
+    expect(await screen.findByText(/warsaw/i)).toBeInTheDocument();
+    expect(await screen.findByText(/°F/i)).toBeInTheDocument();
   });
 
   it('renders saved locations from localStorage', () => {
@@ -122,5 +168,33 @@ describe('App', () => {
       expect(stored[0].name).toBe('Warsaw');
       expect(stored[0].weather.tempC).toBe(20);
     });
+  });
+
+  it('refetches a saved location', async () => {
+    const user = userEvent.setup();
+
+    localStorage.setItem('saved-locations', JSON.stringify([mockSavedLocation]));
+
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /Refetch/i }));
+    expect(await screen.findByText(/warsaw/i)).toBeInTheDocument();
+  });
+
+  it('refetches an error location', async () => {
+    server.use(
+      http.get(
+        'https://api.open-meteo.com/v1/forecast',
+        () => new HttpResponse(null, { status: 500 }),
+      ),
+    );
+    const user = userEvent.setup();
+
+    localStorage.setItem('saved-locations', JSON.stringify([{ ...mockSavedLocation }]));
+
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /Refetch/i }));
+    expect(await screen.findByText(/failed to fetch weather data/i)).toBeInTheDocument();
   });
 });
