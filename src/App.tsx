@@ -1,4 +1,5 @@
-import Content from './components/Content';
+import { Outlet } from 'react-router';
+import './styles/app.css';
 import Header from './components/Header';
 
 /**
@@ -12,14 +13,8 @@ import Header from './components/Header';
 export function App() {
   return (
     <main>
-      <h1>Character Catalog — start here</h1>
       <Header />
-      <Content />
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <Outlet />
     </main>
   );
 }

@@ -1,13 +1,20 @@
-import type { ContentItemProps } from '../types';
+import type { Character } from '../types';
 
-function ContentItem({ image, name, species, status, episode }: ContentItemProps) {
+function ContentItem({ character }: { character: Character }) {
   return (
     <div>
-      <img src={image} alt={name} />
-      <h2>{name}</h2>
-      <p>{species}</p>
-      <p>{status}</p>
-      <p>{episode}</p>
+      <img src={character.image} alt={character.name} />
+      <h2>Character: {character.name}</h2>
+      <p>Species: {character.species}</p>
+      <p>Status: {character.status}</p>
+      <p>Episode: {character.episode}</p>
+      <p>Location: {character.location.name}</p>
+      <p>Origin: {character.origin.name}</p>
+      <p>Gender: {character.gender}</p>
+      <p>Type: {character.type}</p>
+      <p>Created: {character.created}</p>
+      <p>URL: {character.url}</p>
+      <p>Episode: {character.episode}</p>
     </div>
   );
 }

@@ -20,14 +20,46 @@
 
 - **Did:** Decided on the URL schema for list state and selected detail view.
 - **Options considered:** Query params for list state + nested param route for details (`/?page=2&search=rick` and `/character/:id?page=2&search=rick`) vs path params (`/:page/:id`) vs all query params. Criteria: keeping `page` (always present, even `?page=1`) and `search` in sync with the URL while opening/closing a detail route via `Outlet`. Reading: `docs/router.md` / `docs/TASK.md`.
-- **Decision & justification:** Declined by student — chose query params for list state + nested param route for details (`/?page=2&search=rick` and `/character/:id?page=2&search=rick`), but gave no reason. Justification still owed.
+- **Decision & justification:** Query params for list state (`?page=` and `?search=`) plus a nested param route for details (`/character/:id`). Justification (student): "query params is the state of the list - you can make back and forward, you can reload without losing filters, but nested route for details as it's a separate resource."
 - **Concepts explained:** Nested `Outlet` for master-detail alongside preserved query params.
-- **TODO:** Collect one-line justification for the URL schema; implement route structure.
+- **TODO:** Implement route structure (Step 3).
 
 ## 2026-12-19 — Step 1: project setup and folder architecture
 
 - **Did:** Installed `react-router` (`^8.5.4`, in `dependencies`). Folder layout in `src/`: `components/`, `services/`, `types/`, `styles/`, `utils/`. Added the first service (`services/getCatalogueData.ts`, plain `async` function) and the first shared types (`types/index.ts`, `ContentItemProps`). `App.tsx` is still the starter placeholder; routing is not wired yet (Step 3).
 - **Options considered:** Folder split by responsibility (services / components / styles / utils) vs a flat `src/` layout. Reading: `docs/TASK.md` (Feature 1 setup), `docs/router.md`.
-- **Decision & justification:** Declined by student — chose the services / components / styles / utils split but gave no reason. Justification still owed.
+- **Decision & justification:** Services / components / styles / utils split. Justification (student): "a minimal architecture: services for fetching data, utils for formatting data and additional services, components for storing components and their data, styles for the page styles."
 - **Concepts explained:** Plain `async` service functions cannot call `useEffect`; fetching is started from a component, hook, or route loader.
 - **TODO:** Replace `any` from `response.json()` with explicit types; add `response.ok` handling; check the `episode` field type against the Rick & Morty API docs; add page and search parameters to the service (Step 2).
+
+## 2026-12-19 — Step 2: service with page and search parameters
+
+- **Did:** `getCatalogueData(page = 1, search = '')` returns `CharacterResponse` and throws on a failed response. `getCatalogueDataById(id)` returns `Character` and throws on a failed response. Types in `types/index.ts` match the Rick & Morty API (`episode: string[]`, `info`/`results`). The `.env` URL has no trailing slash.
+- **Options considered:** Encoding the search value: `encodeURIComponent` vs `URLSearchParams`. Reading: MDN (URL encoding, `URLSearchParams`). Trusting the response shape via type annotation vs validating it at runtime. Reading: TypeScript handbook (`unknown` and narrowing).
+- **Decision & justification:** Deferred by student — search encoding and response-shape validation both left for now. Revisit search encoding before Step 5 (search) and response validation before deployment.
+- **Concepts explained:** URL encoding of query values; why a type annotation doesn't check runtime data.
+- **TODO:** Revisit search encoding (Step 5); revisit response validation (before deploy); add `vite-env.d.ts` typing for `VITE_` variables if you want to remove `any` from `import.meta.env`.
+
+## 2026-12-19 — Provider location: `main.tsx` vs `App.tsx`
+
+- **Did:** Recorded where `RouterProvider` lives. Not implemented yet (Step 3).
+- **Options considered:** `RouterProvider` in `App.tsx` (App becomes the router wrapper) vs `RouterProvider` in `main.tsx` (App becomes layout only). Criteria: how easily `App` can be tested on its own, and whether `App` should hold only layout.
+- **Decision & justification:** `RouterProvider` in `main.tsx`. Justification (student): "at this stage the app is initialized, better to leave App with the layout only, it's also easier for testing purposes."
+- **Concepts explained:** Separation between the app shell (`App`: layout and `Outlet`) and the router setup (`main.tsx`).
+- **TODO:** Wire `RouterProvider` in `main.tsx` when Step 3 is implemented.
+
+## 2026-12-19 — Search value encoding (revisits Step 2 deferral)
+
+- **Did:** Chose how the search value will be put into the URL. Not implemented yet (Step 5).
+- **Options considered:** `encodeURIComponent` vs `URLSearchParams` (builds the whole query string from key/value pairs). Criteria: whether each parameter is encoded by hand or the whole set at once, and how well it handles several parameters (`page` and `search` together).
+- **Decision & justification:** `URLSearchParams`, marked tentative by the student. Justification (student): "it can work with the whole bunch, rather than separate params." Confirm this when Step 5 is implemented.
+- **Concepts explained:** URL query strings are built from key/value pairs and must be encoded.
+- **TODO:** Use `URLSearchParams` in the service when implementing search (Step 5); confirm the choice then.
+
+## 2026-12-19 — Router file location: `pages/` folder
+
+- **Did:** Recorded where route-related files go in Step 3. Not implemented yet.
+- **Options considered:** Put route configuration and page components in a `pages/` folder vs keep them in `components/` (the router file and page components together with other UI components). Criteria: whether page components (catalog, about, 404) are different from reusable components, and whether the router file needs its own home.
+- **Decision & justification:** `pages/` folder for the route pages. Justification still owed (student said "there will be folder pages for it").
+- **Concepts explained:** Pages are route-level components rendered by the router; components are reusable pieces used inside pages.
+- **TODO:** Decide where the router configuration file goes (inside `pages/`, or at `src/` level); add a one-line reason.
