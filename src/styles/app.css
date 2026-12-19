@@ -19,14 +19,6 @@ main {
   padding: 30px 24px;
 }
 
-/* Page title */
-main > h1 {
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: 25px;
-  color: #97ce4c;
-}
-
 /* Header */
 header {
   background: #111827;
@@ -42,14 +34,14 @@ header h1 {
 }
 
 /* Character grid */
-main > div {
+.character-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
 }
 
 /* Character card */
-main > div > div {
+.character-grid > div {
   background: #374151;
   border-radius: 14px;
   overflow: hidden;
@@ -59,13 +51,13 @@ main > div > div {
     box-shadow 0.25s ease;
 }
 
-main > div > div:hover {
+.character-grid > div:hover {
   transform: translateY(-6px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
 /* Character image */
-main > div > div img {
+.character-grid img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
@@ -73,22 +65,57 @@ main > div > div img {
 }
 
 /* Character name */
-main > div > div h2 {
+.character-grid h2 {
   font-size: 1.2rem;
   padding: 16px 14px 10px;
   color: #97ce4c;
 }
 
 /* Character information */
-main > div > div p {
+.character-grid p {
   padding: 4px 14px;
   font-size: 0.9rem;
   color: #d1d5db;
+  overflow-wrap: anywhere;
 }
 
-/* Hide the last paragraph block */
-main > p:last-child {
-  display: none;
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin: 35px 0;
+  padding: 18px;
+}
+
+.pagination span {
+  color: #f9fafb;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.pagination a {
+  display: inline-block;
+  background: #97ce4c;
+  color: #111827;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.pagination a:hover {
+  background: #b5e66b;
+  transform: translateY(-2px);
+}
+
+.pagination a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
 }
 
 /* Responsive */
@@ -97,16 +124,27 @@ main > p:last-child {
     padding: 20px 14px;
   }
 
-  main > h1 {
+  header h1 {
     font-size: 1.5rem;
   }
 
-  main > div {
+  .character-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
-  main > div > div h2 {
+  .character-grid h2 {
     font-size: 1rem;
+    padding: 12px 10px 8px;
+  }
+
+  .character-grid p {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
+
+  .pagination {
+    gap: 12px;
+    flex-wrap: wrap;
   }
 }

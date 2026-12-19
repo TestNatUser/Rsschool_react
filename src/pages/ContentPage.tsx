@@ -1,10 +1,16 @@
 import Content from '../components/Content';
-import { Outlet } from 'react-router';
+import { Outlet, useLoaderData, useNavigation } from 'react-router';
+import type { CharacterResponse } from '../types';
 
 function ContentPage() {
+  const data = useLoaderData<CharacterResponse>();
+  const navigation = useNavigation();
+  if (navigation.state === 'loading') {
+    return <div className="loading">Loading...</div>;
+  }
   return (
     <>
-      <Content />
+      <Content data={data} />
       <Outlet />
     </>
   );

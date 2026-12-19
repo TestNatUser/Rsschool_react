@@ -6,6 +6,6 @@ import { App } from './App';
 describe('App', () => {
   it('renders the starting heading', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /Rick and Morty app/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Rick and Morty app/u })).toBeInTheDocument();
   });
 });

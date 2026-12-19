@@ -1,33 +1,16 @@
-import { createBrowserRouter, type LoaderFunctionArgs } from 'react-router';
+import { createBrowserRouter, type LoaderFunctionArgs, redirect } from 'react-router';
 
 import { App } from '../App';
-import AboutPage from '../pages/AboutPage';
 import ErrorPage from '../pages/ErrorPage';
-import CharacterPage from '../pages/CharacterPage';
 import ContentPage from '../pages/ContentPage';
-import { getCatalogueDataById } from '../services/getCatalogueData';
+import { getCatalogueData, getCatalogueDataById } from '../services/getCatalogueData';
+import CharacterPage from './CharacterPage';
+import AboutPage from './AboutPage';
 
 export const router = createBrowserRouter([
   {
     element: <App />,
     children: [
-      {
-        path: '/',
-        element: <ContentPage />,
-        children: [
-          {
-            path: 'character/:id',
-            element: <CharacterPage />,
-            loader: ({ params }: LoaderFunctionArgs) => {
-              if (!params.id) {
-                throw new Error('ID is required');
-              }
-              return getCatalogueDataById(params.id);
-            },
-            errorElement: <ErrorPage />,
-          },
-        ],
-      },
       {
         path: '/about',
         element: <AboutPage />,
@@ -35,6 +18,33 @@ export const router = createBrowserRouter([
       {
         path: '*',
         element: <ErrorPage />,
+      },
+      {
+        path: '/',
+        element: <ContentPage />,
+        loader: async ({ request }: LoaderFunctionArgs) => {
+          const url = new URL(request.url);
+          const search = url.searchParams.get('search');
+          const page = url.searchParams.get('page');
+          const pageNumber = Number(page);
+          if (!page || !Number.isInteger(pageNumber) || pageNumber < 1) {
+            return redirect('/?page=1');
+          }
+          return await getCatalogueData(pageNumber, search);
+        },
+        errorElement: <ErrorPage />,
+        children: [
+          {
+            path: 'character/:id',
+            element: <CharacterPage />,
+            loader: async ({ params }: LoaderFunctionArgs) => {
+              if (!params.id) {
+                return redirect('/');
+              }
+              return await getCatalogueDataById(params.id);
+            },
+          },
+        ],
       },
     ],
   },

@@ -2,12 +2,12 @@ import type { Character, CharacterResponse } from '../types';
 
 async function getCatalogueData(
   page: number = 1,
-  name?: string | null,
+  search?: string | null,
 ): Promise<CharacterResponse> {
   const params = new URLSearchParams();
   params.set('page', String(page));
-  if (name) {
-    params.set('name', name);
+  if (search) {
+    params.set('search', search);
   }
   const response = await fetch(
     `${import.meta.env.VITE_RICK_AND_MORTY_API_URL}/?${params.toString()}`,

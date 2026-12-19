@@ -63,3 +63,35 @@
 - **Decision & justification:** `pages/` folder for the route pages. Justification still owed (student said "there will be folder pages for it").
 - **Concepts explained:** Pages are route-level components rendered by the router; components are reusable pieces used inside pages.
 - **TODO:** Decide where the router configuration file goes (inside `pages/`, or at `src/` level); add a one-line reason.
+
+## 2026-12-19 — Missing or invalid `page` param handling
+
+- **Did:** Decided how the `/` loader handles a missing or invalid `?page=` query parameter (not implemented yet).
+- **Options considered:** Redirect to `/?page=1` from the loader vs treat as page 1 without changing the URL. Criteria: keeping `page` always present in the URL, shareable links, predictable Back/Forward navigation. Reading: React Router docs (`redirect` from loaders, `request.url`).
+- **Decision & justification:** Redirect to `/?page=1` when `page` is missing or invalid — "The page number will always be present in the URL. The URL always reflects the current pagination state. Users can copy and share links. Browser Back and Forward navigation will behave predictably."
+- **Concepts explained:** Using `redirect` inside a route loader.
+- **TODO:** Implement the `/` loader redirect and decide on pagination controls (`<Link>` vs `setSearchParams`) and where `useLoaderData` is called (`ContentPage` vs `Content`).
+
+## 2026-12-19 — Pagination control mechanism (`<Link>` vs `setSearchParams`)
+
+- **Did:** Decided how pagination controls update the URL (not implemented yet).
+- **Options considered:** React Router `<Link>` with a computed `to` vs `setSearchParams` from `useSearchParams`. Criteria: real navigation (shareable, Back/Forward) and preserving other query params (like `search`).
+- **Decision & justification:** React Router `<Link>` — "Back and Forward work."
+- **Concepts explained:** Using `<Link>` for URL-driven pagination.
+- **TODO:** Build pagination `<Link>` controls preserving existing query params; decide where `useLoaderData` is called (`ContentPage` vs `Content`).
+
+## 2026-12-19 — Where `useLoaderData` is called (`ContentPage` vs `Content`)
+
+- **Did:** Decided which component reads the `/` route loader data (not implemented yet).
+- **Options considered:** `ContentPage` calls `useLoaderData()` and passes data via props to `Content` vs `Content` calls `useLoaderData()` directly. Criteria: separation of route-level data from presentational components and unit testability.
+- **Decision & justification:** Declined by student — chose `ContentPage` to read loader data using `useLoaderData()` and pass it to `Content` through props, but gave no reason. Justification still owed.
+- **Concepts explained:** Route-level page component vs presentational component receiving props.
+- **TODO:** Implement `/` loader, `ContentPage` `useLoaderData`, `Content` props, pagination `<Link>` controls, and loading state.
+
+## 2026-12-20 — Reading current page for pagination (`useSearchParams` vs props)
+
+- **Did:** Implemented URL-synced pagination in `src/components/Content.tsx` using `useSearchParams()`, `URLSearchParams` (preserving existing query params), Previous/Next `<Link>` controls gated by `data.info.prev` / `data.info.next`, and a `Page X of Y` indicator.
+- **Options considered:** Reading `page` inside `Content` via `useSearchParams()` vs passing `page` down from `ContentPage` via props. Criteria: keeping pagination synced to the URL and preserving other query params.
+- **Decision & justification:** Declined by student — chose `useSearchParams()` in `Content`, but gave no reason. Justification still owed.
+- **Concepts explained:** Cloning `searchParams` with `new URLSearchParams(searchParams)` so updating `page` preserves other query params.
+- **TODO:** Add loading state with `useNavigation()` in `ContentPage.tsx`; verify with `pnpm build`, `pnpm lint`, and browser check.

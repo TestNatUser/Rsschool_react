@@ -1,20 +1,37 @@
-import { useState, useEffect } from 'react';
-import { getCatalogueData } from '../services/getCatalogueData';
-import type { Character } from '../types';
+import { Link, useSearchParams } from 'react-router';
+import type { ContentProps } from '../types';
 import ContentItem from './ContentItem';
 
-function Content() {
-  const [contentItems, setContentItems] = useState<Character[]>([]);
+function Content({ data }: ContentProps) {
+  const [searchParams] = useSearchParams();
 
-  useEffect(() => {
-    getCatalogueData(1).then((data) => setContentItems(data.results));
-  }, []);
+  const currentPage = Number(searchParams.get('page') ?? '1');
+
+  const createPageUrl = (page: number) => {
+    const params = new URLSearchParams(searchParams);
+
+    params.set('page', String(page));
+
+    return `/?${params.toString()}`;
+  };
 
   return (
     <div>
-      {contentItems.map((item) => (
-        <ContentItem character={item} key={item.id} />
-      ))}
+      <div className="character-grid">
+        {data.results.map((item) => (
+          <ContentItem character={item} key={item.id} />
+        ))}
+      </div>
+
+      <div className="pagination">
+        {data.info.prev && <Link to={createPageUrl(currentPage - 1)}>Previous</Link>}
+
+        <span>
+          Page {currentPage} of {data.info.pages}
+        </span>
+
+        {data.info.next && <Link to={createPageUrl(currentPage + 1)}>Next</Link>}
+      </div>
     </div>
   );
 }

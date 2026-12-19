@@ -28,3 +28,7 @@ export interface Character {
   url: string;
   created: string;
 }
+
+export type ContentProps = {
+  data: CharacterResponse;
+};
