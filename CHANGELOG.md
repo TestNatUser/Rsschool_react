@@ -95,3 +95,18 @@
 - **Decision & justification:** Declined by student — chose `useSearchParams()` in `Content`, but gave no reason. Justification still owed.
 - **Concepts explained:** Cloning `searchParams` with `new URLSearchParams(searchParams)` so updating `page` preserves other query params.
 - **TODO:** Add loading state with `useNavigation()` in `ContentPage.tsx`; verify with `pnpm build`, `pnpm lint`, and browser check.
+
+## 2026-12-20 — Search form placement (`Header` vs `Content`)
+
+- **Did:** Decided where the search form lives (not implemented yet).
+- **Options considered:** Search form in `Header` vs inside `Content` next to the list. Criteria: which component owns search and whether search is available from any page.
+- **Decision & justification:** Search form in `Header` — "to provide Back and Forward functionality between the pages."
+- **Concepts explained:** URL-driven search from a shared layout component.
+
+## 2026-12-20 — Search submission method
+
+- **Did:** Decided how the search form submits its value (not implemented yet).
+- **Options considered:** React Router `<Form method="get" action="/">` vs a form calling `setSearchParams` / `useNavigate` vs updating the URL on every keystroke. Criteria: each keystroke creating a history entry, and whether the search is reflected in the URL on submit.
+- **Decision & justification:** `<Form method="get" action="/">` — "to submit search through URL navigation."
+- **Concepts explained:** GET forms submit only their own named fields, so `page` must be added deliberately (or the loader's redirect handles it).
+- **TODO:** Add `page=1` to the submit (hidden field or loader logic), keep `search` through the `/` loader redirect, and confirm `URLSearchParams` in the service.

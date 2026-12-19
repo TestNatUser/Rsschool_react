@@ -28,7 +28,9 @@ export const router = createBrowserRouter([
           const page = url.searchParams.get('page');
           const pageNumber = Number(page);
           if (!page || !Number.isInteger(pageNumber) || pageNumber < 1) {
-            return redirect('/?page=1');
+            const params = new URLSearchParams(url.searchParams);
+            params.set('page', '1');
+            return redirect(`/?${params.toString()}`);
           }
           return await getCatalogueData(pageNumber, search);
         },
