@@ -2,10 +2,15 @@ import type { Character, CharacterResponse } from '../types';
 
 async function getCatalogueData(
   page: number = 1,
-  search?: string | null,
+  name?: string | null,
 ): Promise<CharacterResponse> {
+  const params = new URLSearchParams();
+  params.set('page', String(page));
+  if (name) {
+    params.set('name', name);
+  }
   const response = await fetch(
-    `${import.meta.env.VITE_RICK_AND_MORTY_API_URL}/character/?page=${page}${search ? `?search=${search}` : ''}`,
+    `${import.meta.env.VITE_RICK_AND_MORTY_API_URL}/?${params.toString()}`,
   );
   if (!response.ok) {
     throw new Error('Failed to fetch characters');
@@ -18,7 +23,7 @@ async function getCatalogueDataById(id: string): Promise<Character> {
   if (!id) {
     throw new Error('ID is required');
   }
-  const response = await fetch(`${import.meta.env.VITE_RICK_AND_MORTY_API_URL}/character/${id}`);
+  const response = await fetch(`${import.meta.env.VITE_RICK_AND_MORTY_API_URL}/${id}`);
   if (!response.ok) {
     throw new Error('Failed to fetch character');
   }
