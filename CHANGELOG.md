@@ -23,3 +23,11 @@
 - **Decision & justification:** Declined by student — chose query params for list state + nested param route for details (`/?page=2&search=rick` and `/character/:id?page=2&search=rick`), but gave no reason. Justification still owed.
 - **Concepts explained:** Nested `Outlet` for master-detail alongside preserved query params.
 - **TODO:** Collect one-line justification for the URL schema; implement route structure.
+
+## 2026-12-19 — Step 1: project setup and folder architecture
+
+- **Did:** Installed `react-router` (`^8.5.4`, in `dependencies`). Folder layout in `src/`: `components/`, `services/`, `types/`, `styles/`, `utils/`. Added the first service (`services/getCatalogueData.ts`, plain `async` function) and the first shared types (`types/index.ts`, `ContentItemProps`). `App.tsx` is still the starter placeholder; routing is not wired yet (Step 3).
+- **Options considered:** Folder split by responsibility (services / components / styles / utils) vs a flat `src/` layout. Reading: `docs/TASK.md` (Feature 1 setup), `docs/router.md`.
+- **Decision & justification:** Declined by student — chose the services / components / styles / utils split but gave no reason. Justification still owed.
+- **Concepts explained:** Plain `async` service functions cannot call `useEffect`; fetching is started from a component, hook, or route loader.
+- **TODO:** Replace `any` from `response.json()` with explicit types; add `response.ok` handling; check the `episode` field type against the Rick & Morty API docs; add page and search parameters to the service (Step 2).
