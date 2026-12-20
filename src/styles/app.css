@@ -1,4 +1,7 @@
-/* Reset */
+/* ==============================
+   Reset & Global Styles
+============================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -12,74 +15,178 @@ body {
   min-height: 100vh;
 }
 
-/* Main container */
 main {
   max-width: 1400px;
   margin: 0 auto;
   padding: 30px 24px;
 }
 
-/* Header */
+/* ==============================
+   Header
+============================== */
+
 header {
   background: #111827;
-  padding: 22px;
-  border-radius: 12px;
+  padding: 24px 30px;
+  border-radius: 14px;
   margin-bottom: 30px;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
 header h1 {
   color: #97ce4c;
-  font-size: 1.8rem;
+  font-size: 2rem;
+  text-align: center;
+  letter-spacing: 1px;
 }
 
-/* Character grid */
+header form {
+  display: flex;
+  width: 100%;
+  max-width: 500px;
+  gap: 10px;
+}
+
+header input[type='search'] {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 2px solid #4b5563;
+  border-radius: 8px;
+  background: #1f2937;
+  color: #f9fafb;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+header input[type='search']::placeholder {
+  color: #9ca3af;
+}
+
+header input[type='search']:focus {
+  border-color: #97ce4c;
+}
+
+header form button,
+.error-page-link {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #97ce4c;
+  color: #111827;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+header form button:hover {
+  background: #b4e66b;
+  transform: translateY(-2px);
+}
+
+/* Header Navigation */
+
+.header-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header-buttons .button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid #97ce4c;
+  border-radius: 8px;
+  color: #97ce4c;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.header-buttons .button:hover {
+  background: #97ce4c;
+  color: #111827;
+  transform: translateY(-2px);
+}
+
+/* ==============================
+   Character Grid
+============================== */
+
 .character-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 24px;
 }
 
-/* Character card */
-.character-grid > div {
+.character-link {
+  flex: 1 1 220px;
+  max-width: calc(25% - 18px);
+  min-width: 220px;
+  display: block;
   background: #374151;
   border-radius: 14px;
   overflow: hidden;
   padding-bottom: 18px;
+  color: inherit;
+  text-decoration: none;
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-.character-grid > div:hover {
+.character-link:hover {
   transform: translateY(-6px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
-/* Character image */
-.character-grid img {
+.character-link img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   display: block;
 }
 
-/* Character name */
-.character-grid h2 {
+.character-link h2 {
   font-size: 1.2rem;
   padding: 16px 14px 10px;
   color: #97ce4c;
 }
 
-/* Character information */
-.character-grid p {
+.character-link p {
   padding: 4px 14px;
   font-size: 0.9rem;
   color: #d1d5db;
   overflow-wrap: anywhere;
 }
 
-/* Pagination */
+/* ==============================
+   Content Layout & Details
+============================== */
+
+.content-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.character-detail {
+  flex: 0 0 320px;
+}
+
+/* ==============================
+   Pagination
+============================== */
+
 .pagination {
   display: flex;
   justify-content: center;
@@ -113,19 +220,53 @@ header h1 {
   transform: translateY(-2px);
 }
 
-.pagination a:focus-visible {
-  outline: 3px solid white;
+/* ==============================
+   Accessibility
+============================== */
+
+header a:focus-visible,
+header button:focus-visible,
+header input:focus-visible,
+.pagination a:focus-visible,
+.character-link:focus-visible {
+  outline: 3px solid #facc15;
   outline-offset: 3px;
 }
 
-/* Responsive */
+/* ==============================
+   Responsive Design
+============================== */
+
 @media (max-width: 600px) {
   main {
     padding: 20px 14px;
   }
 
+  header {
+    padding: 20px 14px;
+    gap: 16px;
+  }
+
   header h1 {
     font-size: 1.5rem;
+  }
+
+  header form {
+    flex-direction: column;
+  }
+
+  header form button {
+    width: 100%;
+  }
+
+  .header-buttons {
+    width: 100%;
+  }
+
+  .header-buttons .button {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
   }
 
   .character-grid {
@@ -133,12 +274,12 @@ header h1 {
     gap: 12px;
   }
 
-  .character-grid h2 {
+  .character-link h2 {
     font-size: 1rem;
     padding: 12px 10px 8px;
   }
 
-  .character-grid p {
+  .character-link p {
     padding: 4px 10px;
     font-size: 0.8rem;
   }
@@ -146,5 +287,100 @@ header h1 {
   .pagination {
     gap: 12px;
     flex-wrap: wrap;
+  }
+
+  .content-layout {
+    flex-direction: column;
+  }
+
+  .character-detail {
+    flex: 1;
+    width: 100%;
+  }
+}
+
+/* About page */
+.page-description {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 40px 30px;
+  background: #374151;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* About heading */
+.page-description h1 {
+  color: #97ce4c;
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+/* Description text */
+.page-description div {
+  color: #f9fafb;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Links */
+.page-description a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  vertical-align: middle;
+  transition: transform 0.2s ease;
+}
+
+.page-description a:hover {
+  transform: scale(1.1);
+}
+
+/* GitHub logo */
+#github {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+}
+
+/* RS School logo */
+#rs_school_logo {
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Year */
+.page-description div:nth-of-type(2) {
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .page-description {
+    margin: 20px auto;
+    padding: 30px 18px;
+    gap: 20px;
+  }
+
+  .page-description h1 {
+    font-size: 1.6rem;
+  }
+
+  .page-description div {
+    font-size: 1rem;
+  }
+
+  #rs_school_logo {
+    width: 150px;
   }
 }

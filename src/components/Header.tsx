@@ -1,4 +1,4 @@
-import { Form, useSearchParams } from 'react-router';
+import { Form, Link, useSearchParams } from 'react-router';
 
 function Header() {
   const [searchParams] = useSearchParams();
@@ -18,6 +18,14 @@ function Header() {
 
         <button type="submit">Search</button>
       </Form>
+      <div className="header-buttons">
+        <Link to="/about" className="button">
+          About
+        </Link>
+        <Link to="/" className="button">
+          Back to Home
+        </Link>
+      </div>
     </header>
   );
 }

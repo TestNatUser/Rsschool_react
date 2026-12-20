@@ -1,10 +1,16 @@
 import ContentItem from '../components/ContentItem';
 import type { Character } from '../types';
-import { useLoaderData } from 'react-router';
+import { Link, useLoaderData, useSearchParams } from 'react-router';
 
 function CharacterPage() {
   const character = useLoaderData<Character>();
-  return <ContentItem character={character} key={character.id} />;
+  const [searchParams] = useSearchParams();
+  return (
+    <aside className="character-detail">
+      <ContentItem character={character} key={character.id} />
+      <Link to={`/?${searchParams.toString()}`}>Close</Link>
+    </aside>
+  );
 }
 
 export default CharacterPage;

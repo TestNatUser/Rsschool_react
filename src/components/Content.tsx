@@ -15,11 +15,18 @@ function Content({ data }: ContentProps) {
     return `/?${params.toString()}`;
   };
 
+  const createCharacterUrl = (id: number) => {
+    const params = new URLSearchParams(searchParams);
+    return `/character/${id}?${params.toString()}`;
+  };
+
   return (
     <div>
       <div className="character-grid">
         {data.results.map((item) => (
-          <ContentItem character={item} key={item.id} />
+          <Link to={createCharacterUrl(item.id)} key={item.id} className="character-link">
+            <ContentItem character={item} />
+          </Link>
         ))}
       </div>
 

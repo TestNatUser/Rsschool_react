@@ -9,10 +9,10 @@ function ContentPage() {
     return <div className="loading">Loading...</div>;
   }
   return (
-    <>
+    <div className="content-layout">
       <Content data={data} />
       <Outlet />
-    </>
+    </div>
   );
 }
 
