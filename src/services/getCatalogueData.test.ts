@@ -2,10 +2,37 @@ import { getCatalogueData, getCatalogueDataById } from './getCatalogueData';
 
 describe('getCatalogueData', () => {
   it('should return the catalogue data', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          info: {
+            count: 1,
+            pages: 1,
+            next: null,
+            prev: null,
+          },
+        }),
+        { status: 200 },
+      ),
+    );
     const data = await getCatalogueData(1);
     expect(data).toBeDefined();
+    vi.restoreAllMocks();
   });
   it('should return the catalogue data by name', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          info: {
+            count: 1,
+            pages: 1,
+            next: null,
+            prev: null,
+          },
+        }),
+        { status: 200 },
+      ),
+    );
     const data = await getCatalogueData(1, 'Rick');
     expect(data).toBeDefined();
   });
