@@ -37,6 +37,25 @@ describe('getCatalogueData', () => {
     expect(data).toBeDefined();
   });
 
+  it('should return the catalogue data by id', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          info: {
+            count: 1,
+            pages: 1,
+            next: null,
+            prev: null,
+          },
+        }),
+        { status: 200 },
+      ),
+    );
+    const data = await getCatalogueDataById('1');
+    expect(data).toBeDefined();
+    vi.restoreAllMocks();
+  });
+
   it('should throw an error if the id is not provided', async () => {
     await expect(getCatalogueDataById('')).rejects.toThrow('ID is required');
   });
