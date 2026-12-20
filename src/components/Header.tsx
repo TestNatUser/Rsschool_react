@@ -2,18 +2,18 @@ import { Form, Link, useSearchParams } from 'react-router';
 
 function Header() {
   const [searchParams] = useSearchParams();
-  const search = searchParams.get('search') ?? '';
+  const name = searchParams.get('name') ?? '';
 
   return (
     <header>
       <h1>Rick and Morty App</h1>
       <Form method="get" action="/">
         <input
-          key={search}
+          key={name}
           type="search"
-          name="search"
+          name="name"
           placeholder="Search characters..."
-          defaultValue={search}
+          defaultValue={name}
         />
 
         <button type="submit">Search</button>

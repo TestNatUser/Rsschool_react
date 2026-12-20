@@ -24,7 +24,7 @@ export const router = createBrowserRouter([
         element: <ContentPage />,
         loader: async ({ request }: LoaderFunctionArgs) => {
           const url = new URL(request.url);
-          const search = url.searchParams.get('search');
+          const name = url.searchParams.get('name');
           const page = url.searchParams.get('page');
           const pageNumber = Number(page);
           if (!page || !Number.isInteger(pageNumber) || pageNumber < 1) {
@@ -32,7 +32,7 @@ export const router = createBrowserRouter([
             params.set('page', '1');
             return redirect(`/?${params.toString()}`);
           }
-          return await getCatalogueData(pageNumber, search);
+          return await getCatalogueData(pageNumber, name);
         },
         errorElement: <ErrorPage />,
         children: [

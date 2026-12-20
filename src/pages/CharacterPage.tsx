@@ -8,7 +8,9 @@ function CharacterPage() {
   return (
     <aside className="character-detail">
       <ContentItem character={character} key={character.id} />
-      <Link to={`/?${searchParams.toString()}`}>Close</Link>
+      <Link to={`/?${searchParams.toString()}`} className="error-page-link">
+        Close
+      </Link>
     </aside>
   );
 }
