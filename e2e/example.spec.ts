@@ -52,4 +52,6 @@ test('Click on character card', async ({ page }) => {
   await characterCard.click();
   await expect(page.locator('aside')).toBeVisible();
   await expect(page.getByRole('link', { name: /Close/iu })).toBeVisible();
+  await page.getByRole('link', { name: /Close/iu }).click();
+  await expect(page.locator('aside')).not.toBeVisible();
 });
