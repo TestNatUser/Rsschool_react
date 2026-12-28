@@ -47,3 +47,11 @@
 - **Decision & justification:** MSW — "provides the most realistic testing environment while keeping the actual application logic intact" (real `fetchProducts` + TanStack Query execute, reusable handlers for loading/success/error/empty states). Direct unit tests for `cartStore` (resetting store + `localStorage`), RTL for `ThemeContext`, and RTL + MSW for components/pages.
 - **Concepts explained:** Intercepting HTTP at the network boundary with MSW `setupServer` in Vitest.
 - **TODO:** Configure MSW server in `vitest.setup.ts`; write unit tests for `cartStore`, `ThemeContext`, and pages/components; verify `pnpm coverage`.
+
+## 2026-12-28 — E2E scope & structure (Playwright)
+
+- **Did:** Replaced `e2e/example.spec.ts` with Mini-shop Playwright E2E specs covering add to cart, change quantity, cart persistence across navigation and reload, and theme toggle.
+- **Options considered:** Stubbing FakeStore API with `page.route` vs hitting the real API; page-object helper vs inline role-based locators. Criteria: CI reliability, determinism, no rate limits, and keeping E2E on user-visible behavior. Reading: `docs/README.md` → Playwright links.
+- **Decision & justification:** `page.route` mocked API responses with inline role-based locators — "Use mocked API responses for predictable E2E scenarios and keep a small number of tests against the real API only if external integration needs verification."
+- **Concepts explained:** Intercepting external API requests in Playwright via `page.route` and verifying `localStorage` persistence with `page.reload()`.
+- **TODO:** Deploy the app with SPA fallback to `index.html` and open PR into `state-management`.
