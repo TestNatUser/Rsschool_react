@@ -39,3 +39,11 @@
 - **Decision & justification:** Deferred by student — revisit before submission. Skipping tests forfeits Feature 8 (10 pts) and Feature 9 (15 pts), and risks penalties (coverage below thresholds; -30 for no E2E), so this must be revisited to submit a complete Task 3.
 - **Concepts explained:** Score/penalty impact of deferring tests; the existing starter `App.test.tsx` will need updating (providers + router) when tests are revisited.
 - **TODO:** Revisit unit tests (store, components, theme Context; mock FakeStore API) and E2E tests (add/change quantity/persist/theme) before submission; deploy app; add live link to PR.
+
+## 2026-12-28 — Unit testing strategy (MSW + Vitest + RTL)
+
+- **Did:** Decided on the unit testing strategy and installed `msw` (`devDependencies`).
+- **Options considered:** `vi.spyOn(globalThis, 'fetch')` vs `vi.mock('../services/products')` vs MSW (Mock Service Worker). Criteria: closeness to real app behavior, setup/boilerplate cost, test isolation. Reading: `docs/README.md` → Vitest / RTL links.
+- **Decision & justification:** MSW — "provides the most realistic testing environment while keeping the actual application logic intact" (real `fetchProducts` + TanStack Query execute, reusable handlers for loading/success/error/empty states). Direct unit tests for `cartStore` (resetting store + `localStorage`), RTL for `ThemeContext`, and RTL + MSW for components/pages.
+- **Concepts explained:** Intercepting HTTP at the network boundary with MSW `setupServer` in Vitest.
+- **TODO:** Configure MSW server in `vitest.setup.ts`; write unit tests for `cartStore`, `ThemeContext`, and pages/components; verify `pnpm coverage`.
