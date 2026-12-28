@@ -14,7 +14,13 @@
  */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App } from './App.tsx';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { createBrowserRouter, RouterProvider } from 'react-router';
+import { routes } from './App.tsx';
+import { ThemeProvider } from './context/ThemeContext.tsx';
+
+const queryClient = new QueryClient();
+const router = createBrowserRouter(routes);
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -23,6 +29,10 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </QueryClientProvider>
   </StrictMode>,
 );
